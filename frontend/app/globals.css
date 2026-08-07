@@ -1,0 +1,427 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Base layer: CSS custom properties for design tokens
+   ============================================================ */
+@layer base {
+  :root {
+    /* Light mode semantic tokens */
+    --color-background: theme("colors.white");
+    --color-foreground: theme("colors.neutral.900");
+    --color-muted: theme("colors.neutral.500");
+    --color-muted-bg: theme("colors.neutral.100");
+    --color-border: theme("colors.neutral.200");
+    --color-card: theme("colors.white");
+    --color-card-border: theme("colors.neutral.200");
+    --color-primary: theme("colors.primary.600");
+    --color-primary-hover: theme("colors.primary.700");
+    --color-secondary: theme("colors.secondary.600");
+  }
+
+  .dark {
+    /* Dark mode semantic tokens */
+    --color-background: theme("colors.neutral.950");
+    --color-foreground: theme("colors.neutral.50");
+    --color-muted: theme("colors.neutral.400");
+    --color-muted-bg: theme("colors.neutral.800");
+    --color-border: theme("colors.neutral.700");
+    --color-card: theme("colors.neutral.900");
+    --color-card-border: theme("colors.neutral.700");
+    --color-primary: theme("colors.primary.400");
+    --color-primary-hover: theme("colors.primary.300");
+    --color-secondary: theme("colors.secondary.400");
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Base body styles */
+  body {
+    @apply bg-white text-neutral-900 antialiased;
+    @apply dark:bg-neutral-950 dark:text-neutral-50;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+    min-width: 320px; /* Minimum width for very small screens */
+  }
+
+  /* Focus visible styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+
+  /* Minimum touch target size for mobile (44x44px) */
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Mobile-first font sizing */
+  h1, .h1 {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight;
+  }
+
+  h2, .h2 {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold leading-tight;
+  }
+
+  h3, .h3 {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold;
+  }
+
+  /* Responsive text sizes */
+  .text-responsive {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+
+  /* Ensure images are responsive by default */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ============================================================
+   Component layer: reusable utility classes
+   ============================================================ */
+@layer components {
+  /* Container with responsive padding */
+  .container-padded {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* Section vertical spacing - responsive */
+  .section-spacing {
+    @apply py-8 sm:py-12 md:py-16 lg:py-20;
+  }
+
+  /* Card base style */
+  .card {
+    @apply rounded-xl border border-neutral-200 bg-white shadow-card;
+    @apply dark:border-neutral-700 dark:bg-neutral-900;
+  }
+
+  .card-hover {
+    @apply card transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  /* Typography helpers */
+  .heading-1 {
+    @apply font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight;
+    line-height: 1.1;
+  }
+
+  .heading-2 {
+    @apply font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+    line-height: 1.2;
+  }
+
+  .heading-3 {
+    @apply font-heading text-xl sm:text-2xl md:text-3xl font-semibold;
+    line-height: 1.3;
+  }
+
+  .body-large {
+    @apply text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-neutral-300;
+  }
+
+  .body-small {
+    @apply text-sm leading-relaxed text-neutral-600 dark:text-neutral-300;
+  }
+
+  /* Badge component - responsive */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs sm:text-sm font-medium;
+    min-height: 24px;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300;
+  }
+
+  .badge-secondary {
+    @apply badge bg-secondary-100 text-secondary-700 dark:bg-secondary-900 dark:text-secondary-300;
+  }
+
+  /* Button base - responsive */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 sm:px-4 sm:py-2.5 text-sm font-medium;
+    @apply transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    @apply px-2 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm;
+    min-height: 36px;
+  }
+
+  .btn-lg {
+    @apply px-4 py-3 sm:px-6 sm:py-4 text-sm sm:text-base;
+    min-height: 48px;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus-visible:outline-primary-600;
+    @apply dark:bg-primary-500 dark:hover:bg-primary-400;
+  }
+
+  .btn-secondary {
+    @apply btn bg-neutral-100 text-neutral-900 hover:bg-neutral-200 focus-visible:outline-neutral-500;
+    @apply dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700;
+  }
+
+  .btn-outline {
+    @apply btn border border-neutral-300 bg-transparent text-neutral-700 hover:bg-neutral-50;
+    @apply dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800;
+  }
+
+  /* Mobile navigation */
+  .mobile-nav {
+    @apply fixed inset-0 z-50 bg-white dark:bg-neutral-900 md:hidden;
+    @apply transform transition-transform duration-300 ease-in-out;
+  }
+
+  .mobile-nav.closed {
+    @apply translate-x-full;
+  }
+
+  .mobile-nav.open {
+    @apply translate-x-0;
+  }
+
+  /* Responsive grid patterns */
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6;
+  }
+
+  .grid-responsive-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6;
+  }
+
+  .grid-responsive-4 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-neutral-200 dark:bg-neutral-700;
+  }
+
+  /* Form input base - responsive */
+  .input {
+    @apply block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm sm:text-base;
+    @apply text-neutral-900 placeholder-neutral-400;
+    @apply focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500;
+    @apply dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-50;
+    @apply dark:placeholder-neutral-500 dark:focus:border-primary-400 dark:focus:ring-primary-400;
+    @apply disabled:cursor-not-allowed disabled:bg-neutral-50 dark:disabled:bg-neutral-900;
+    min-height: 44px;
+  }
+
+  /* Textarea */
+  .textarea {
+    @apply input resize-y;
+    min-height: 88px; /* 2x minimum touch target */
+  }
+
+  /* Responsive spacing utilities */
+  .space-y-responsive > * + * {
+    @apply mt-4 sm:mt-6 md:mt-8;
+  }
+
+  .gap-responsive {
+    @apply gap-4 sm:gap-6 md:gap-8;
+  }
+}
+
+/* ============================================================
+   Responsive layout utilities
+   ============================================================ */
+@layer utilities {
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text gradient — responsive sizing */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent;
+    @apply dark:from-primary-400 dark:to-accent-400;
+  }
+
+  /* Shimmer animation for skeleton loading */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      theme("colors.neutral.200") 25%,
+      theme("colors.neutral.100") 50%,
+      theme("colors.neutral.200") 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .dark .shimmer {
+    background: linear-gradient(
+      90deg,
+      theme("colors.neutral.700") 25%,
+      theme("colors.neutral.600") 50%,
+      theme("colors.neutral.700") 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Mobile-first responsive text alignment */
+  .text-center-mobile {
+    @apply text-center sm:text-left;
+  }
+
+  /* Responsive flex direction */
+  .flex-col-mobile {
+    @apply flex-col sm:flex-row;
+  }
+
+  /* Full height on mobile, auto on desktop */
+  .h-screen-mobile {
+    @apply h-screen sm:h-auto;
+  }
+
+  /* Responsive padding */
+  .p-responsive {
+    @apply p-4 sm:p-6 md:p-8;
+  }
+
+  /* Responsive margin */
+  .m-responsive {
+    @apply m-4 sm:m-6 md:m-8;
+  }
+
+  /* Text size constraints for readability */
+  .text-constrained {
+    max-width: 65ch; /* Optimal reading width */
+  }
+
+  /* Aspect ratio containers for responsive media */
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Safe area for notched devices */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Line clamp utilities for consistent text truncation */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* ============================================================
+   Mobile-specific optimizations
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Improve tap targets on mobile */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better mobile typography */
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  /* Mobile-optimized scroll containers */
+  .scroll-container {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent text size adjustment on orientation change */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* ============================================================
+   Print styles
+   ============================================================ */
+@media print {
+  /* Hide interactive elements in print */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Optimize text for print */
+  body {
+    color: black !important;
+    background: white !important;
+  }
+
+  /* Better page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .page-break-avoid {
+    page-break-inside: avoid;
+  }
+}
